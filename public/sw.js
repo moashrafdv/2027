@@ -1,5 +1,11 @@
-const CACHE_NAME = '2027-goals-v1';
-const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
+const CACHE_NAME = '2027-goals-v2';
+const APP_BASE = new URL('./', self.location.href).pathname;
+const APP_SHELL = [
+  APP_BASE,
+  `${APP_BASE}index.html`,
+  `${APP_BASE}manifest.webmanifest`,
+  `${APP_BASE}icon.svg`,
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -34,7 +40,7 @@ self.addEventListener('fetch', (event) => {
         const cached = await caches.match(request);
         if (cached) return cached;
         if (request.mode === 'navigate') {
-          const appShell = await caches.match('/');
+          const appShell = await caches.match(APP_BASE);
           if (appShell) return appShell;
         }
         return Response.error();
