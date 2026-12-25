@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0a10;
+  --surface: #14141d;
+  --surface-2: #1b1b27;
+  --surface-3: #232333;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #f4f2fb;
+  --muted: #a49fc0;
+  --faint: #6f6a8c;
+  --accent: #8b7cff;
+  --accent-2: #ff7a9e;
+  --green: #3ddc97;
+  --amber: #ffb454;
+  --blue: #54b9ff;
+  --red: #ff6b6b;
+}
+
+html { background: var(--bg); }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.font-display { font-family: 'Fraunces', Georgia, serif; }
+
+::selection { background: rgba(139, 124, 255, 0.45); }
+input, textarea, select { outline: none; }
+input:focus, textarea:focus, select:focus { border-color: rgba(139, 124, 255, 0.65) !important; box-shadow: 0 0 0 3px rgba(139, 124, 255, 0.18); }
+select option { background: #1b1b27; color: #f4f2fb; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes popIn {
+  0% { transform: scale(0.4); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+.pop-in { animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes confettiFly {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) rotate(560deg) scale(0.6); opacity: 0; }
+}
+.confetti-bit { animation: confettiFly 0.85s cubic-bezier(0.16, 0.84, 0.44, 1) both; }
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.floaty { animation: floaty 5s ease-in-out infinite; }
+
+@keyframes waveSlide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-40px); }
+}
+.wave-slide { animation: waveSlide 7s linear infinite alternate; }
+
+.card-hover { transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease; }
+.card-hover:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.16); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
